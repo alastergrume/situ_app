@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from lesson_3.db_manager import DbManager
+from app.db_manager import DbManager
 
 
 @dataclass

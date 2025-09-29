@@ -1,7 +1,7 @@
 import os
-from lesson_3.widget import main
+from app.widget import main
 
-env_app = "TEST"
+env_app = "PROD"
 
 
 def set_env():

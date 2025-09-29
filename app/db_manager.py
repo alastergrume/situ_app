@@ -2,7 +2,7 @@ import os
 import logging
 import sqlite3
 from typing import List, Tuple
-from lesson_3.db_connect import create_connection
+from app.db_connect import create_connection
 
 
 logger = logging.getLogger(__name__)

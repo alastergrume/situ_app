@@ -1,8 +1,8 @@
 import sys
 from PyQt5 import QtWidgets
-import lesson_3.main_window_form as mw_fom
-import lesson_3.second_window_form as sv_form
-from lesson_3.model import Students
+import app.main_window_form as mw_fom
+import app.second_window_form as sv_form
+from app.model import Students
 
 
 class MainWindow(QtWidgets.QMainWindow, mw_fom.Ui_MainWindow):
