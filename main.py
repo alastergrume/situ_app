@@ -1,7 +1,7 @@
 import os
 from app.widget import main
 
-env_app = "PROD"
+env_app = "TEST"
 
 
 def set_env():

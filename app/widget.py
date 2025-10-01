@@ -99,19 +99,32 @@ class SecondWindow(QtWidgets.QMainWindow, sv_form.Ui_MainWindow):
             name = self.lineEdit_name.text()
             email = self.lineEdit_email.text()
             age = self.lineEdit_age.text()
-            Students(
-                len(Students.all_students) + 1,
-                name,
-                email,
-                str(age),
-                is_update="create",
-            )
+            try:
+                Students(
+                    id=len(Students.all_students) + 1,
+                    name=name,
+                    email=email,
+                    age=str(age),
+                    is_update="create",
+                )
+            except Exception as ex:
+                print(ex)
         else:
             current_row = main_window.listWidget.currentRow()
-            Students.all_students[current_row].name = self.lineEdit_name.text()
-            Students.all_students[current_row].email = self.lineEdit_email.text()
-            Students.all_students[current_row].age = self.lineEdit_age.text()
-            Students.all_students[current_row].is_update = "update"
+            current_name = Students.all_students[current_row].name
+            current_email = Students.all_students[current_row].email
+            current_age = Students.all_students[current_row].age
+
+            for student in Students.all_students:
+                if (
+                    student.name == current_name
+                    and student.email == current_email
+                    and int(student.age) == int(current_age)
+                ):
+                    student.name = self.lineEdit_name.text()
+                    student.email = self.lineEdit_email.text()
+                    student.age = self.lineEdit_age.text()
+                    student.is_update = "update"
         main_window.create_list()
         self.close()
 
