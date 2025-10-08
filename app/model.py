@@ -1,10 +1,6 @@
 from typing import List, Tuple
 from dataclasses import dataclass
-
-from pydantic_core import ValidationError
-
 from app.db_manager import DbManager
-from app.validator import StudentsModel
 
 
 @dataclass
@@ -12,7 +8,7 @@ class Students:
     all_students = []
 
     def __init__(
-        self, id: int, name: str, email: str, age: str, is_update: str = None
+            self, id: int, name: str, email: str, age: str, is_update: str = None
     ) -> None:
 
         self.id = id
@@ -21,7 +17,7 @@ class Students:
         self.age = age
         self.is_update = is_update
         self.remove_list = []
-        self.student_validate()
+
         Students.all_students.append(self)
 
     @classmethod
@@ -31,18 +27,6 @@ class Students:
         for row in result:
             Students(*row)
         return Students.all_students
-
-    # TODO Нужно внедрить в работу
-    def student_validate(self):
-        try:
-            StudentsModel(
-                id=self.id,
-                name=self.name,
-                email=self.email,
-                age=self.age
-            )
-        except ValidationError as ex:
-            raise (ex.errors()[0]["msg"])
 
     @staticmethod
     def formating_lists():
@@ -68,12 +52,19 @@ class Students:
         db_manager.insert_data(insert_list)
         db_manager.remove_rows(remove_list)
 
+    @staticmethod
+    def check_update() -> bool:
+        return True if any([student.is_update for student in Students.all_students]) else False
+
+    def __repr__(self) -> str:
+        return f"Student {self.name}"
+
     def __str__(self) -> str:
         return (
-            "\nИмя: "
-            + self.name
-            + "\nПочтовый адрес: "
-            + self.email
-            + "\nВозраст: "
-            + str(self.age)
+                "\nИмя: "
+                + self.name
+                + "\nПочтовый адрес: "
+                + self.email
+                + "\nВозраст: "
+                + str(self.age)
         )
