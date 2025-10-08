@@ -4,23 +4,24 @@ import sqlite3
 from typing import List, Tuple
 from app.db_connect import create_connection
 
-
 logger = logging.getLogger(__name__)
 
 
 class DbManager:
 
     def __init__(self):
+        self.__is_testing = True if os.environ.get("APP_ENV", False) == "TEST" else False
+        self.__is_app_env = True if os.environ.get("APP_ENV", False) else False
+        self.__db_name = "app_db_test" if self.__is_testing else "app_db"
         self._conn = self._get_connection()
         self._migrate()
         self.__is_students = self.select_all()
-        self.__is_testing = os.environ.get("APP_ENF", False) == "TEST"
-        self.__is_app_env = os.environ.get("APP_ENV", False)
-        if not self.__is_students and (self.__is_app_env or self.__is_testing):
+
+        if not self.__is_students and (self.__is_app_env and self.__is_testing):
             self._init_db_data()
 
     def _get_connection(self) -> sqlite3.Connection:
-        return create_connection()
+        return create_connection(self.__db_name)
 
     def insert_data(self, rows: List) -> None:
 

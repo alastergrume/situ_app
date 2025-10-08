@@ -1,3 +1,4 @@
+from typing import List, Tuple
 from dataclasses import dataclass
 from app.db_manager import DbManager
 
@@ -7,7 +8,7 @@ class Students:
     all_students = []
 
     def __init__(
-        self, id: int, name: str, email: str, age: str, is_update: str = None
+            self, id: int, name: str, email: str, age: str, is_update: str = None
     ) -> None:
 
         self.id = id
@@ -16,10 +17,11 @@ class Students:
         self.age = age
         self.is_update = is_update
         self.remove_list = []
+
         Students.all_students.append(self)
 
     @classmethod
-    def get_all_students(cls) -> list:
+    def get_all_students(cls) -> List[Tuple[str, int]]:
         db_manager = DbManager()
         result = db_manager.select_all()
         for row in result:
@@ -50,12 +52,19 @@ class Students:
         db_manager.insert_data(insert_list)
         db_manager.remove_rows(remove_list)
 
+    @staticmethod
+    def check_update() -> bool:
+        return True if any([student.is_update for student in Students.all_students]) else False
+
+    def __repr__(self) -> str:
+        return f"Student {self.name}"
+
     def __str__(self) -> str:
         return (
-            "\nИмя: "
-            + self.name
-            + "\nПочтовый адрес: "
-            + self.email
-            + "\nВозраст: "
-            + str(self.age)
+                "\nИмя: "
+                + self.name
+                + "\nПочтовый адрес: "
+                + self.email
+                + "\nВозраст: "
+                + str(self.age)
         )

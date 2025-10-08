@@ -1,5 +1,5 @@
 import sqlite3
 
 
-def create_connection():
-    return sqlite3.connect("my_database_test.db")
+def create_connection(db_name: str) -> sqlite3.Connection:
+    return sqlite3.connect(db_name)
